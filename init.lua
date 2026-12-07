@@ -36,7 +36,6 @@ require("lazy").setup({
     "onsails/lspkind.nvim",
     "rgroli/other.nvim",
     "elihunter173/dirbuf.nvim",
-    "ErichDonGubler/lsp_lines.nvim",
     "karb94/neoscroll.nvim",
     "unblevable/quick-scope",
     "lewis6991/gitsigns.nvim",
@@ -143,10 +142,15 @@ init = function() vim.g.nvim_surround_no_visual_mappings = true end,
           -- "TmuxNavigatePrevious",
       },
       keys = {
-          { "<c-h>", "<cmd><C-U>TmuxNavigateLeft<cr>" },
-          { "<c-j>", "<cmd><C-U>TmuxNavigateDown<cr>" },
-          { "<c-k>", "<cmd><C-U>TmuxNavigateUp<cr>" },
-          { "<c-l>", "<cmd><C-U>TmuxNavigateRight<cr>" },
+          -- The <C-U> from upstream's README belongs with a `:` mapping, where it
+          -- clears a count prefix; inside <cmd> it is a literal 0x15 and the ex
+          -- command becomes `^UTmuxNavigateLeft` (E492). Harmless today only
+          -- because the plugin's own plugin/tmux_navigator.vim mapping wins after
+          -- load, but there is no reason to keep the landmine.
+          { "<c-h>", "<cmd>TmuxNavigateLeft<cr>" },
+          { "<c-j>", "<cmd>TmuxNavigateDown<cr>" },
+          { "<c-k>", "<cmd>TmuxNavigateUp<cr>" },
+          { "<c-l>", "<cmd>TmuxNavigateRight<cr>" },
           -- { "<c-\\>", "<cmd><C-U>TmuxNavigatePrevious<cr>" },
       },
   },
